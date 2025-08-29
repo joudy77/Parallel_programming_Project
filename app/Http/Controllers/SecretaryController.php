@@ -37,20 +37,19 @@ class SecretaryController extends Controller
         return response()->json(['message'=>' not authorize'],403);
     
 }
-    /*$patient_id=$request->patient_id;
-    $patient=Patient::find($);
-    $appointments=$patient->appointments;
-    $treatments=collect();
-    foreach($appointments as $appointment){
-        $treatment=$appointment->treatment;
-        $treatments->push($treatment);
+    $treatments = Treatment::where('paid', false)
+        ->whereHas('appointment', function($q){
+            $q->whereDate('date', today());
+        })
+        ->orderByDesc('created_at')
+        ->get([
+            'id','appointment_id','description','x_ray',
+            'diagnosed_disease','recovered_disease','bill','paid'
+        ]);
 
-    }
-
-    $treatments->select(['id','appointment_id','description','x_ray','diagnosed_disease','recovered_disease','bill','paid'])->sortByDesc('created_at')->values();
     return response()->json([$treatments],200);
 
-*/
+
 }
 public function cashPaid(Request $request){
     $user=$request->user();
