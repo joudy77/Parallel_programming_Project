@@ -102,5 +102,4 @@ Route::get('/dashboard/new-doctors', [DashBoardController::class, 'newDoctors'])
 Route::get('/dashboard/total-employees', [DashBoardController::class, 'totalEmployees'])->middleware('auth:sanctum');
 Route::get('/dashboard/new-employees', [DashBoardController::class, 'newEmployees'])->middleware('auth:sanctum');
 Route::get('/dashboard/total-patients', [DashBoardController::class, 'totalPatients'])->middleware('auth:sanctum');
-Route::delete('/employees/{id}', [DashBoardController::class, 'deleteEmployees'])->middleware('auth:sanctum');
 Route::get('/employees/deleted-counts', [DashBoardController::class, 'getDeletedCounts'])->middleware('auth:sanctum');

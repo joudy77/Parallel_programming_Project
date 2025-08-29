@@ -9,7 +9,8 @@ class DeletionLog extends Model
     //
     protected $fillable = [
         'user_id', 
-        'delete_count', 
+        'delete_count',
+        'role'
         
     ];
 }

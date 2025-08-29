@@ -201,7 +201,14 @@ public function create_employee(usersRequest $request){
         if ($user->role !== 'admin') {
             return response()->json(['error' => 'not authorized'], 403);}
         $id=$request->user_id;
+        $user1=User::find($id);
         User::destroy($id);
+        $finalCount = $user->delete_counter + 1;
+    DeletionLog::create([
+        'user_id' => $id, 
+        'delete_count' => $finalCount,
+        'role'=>$user1->role
+    ]);
         return response()->json(['message'=>'deleted successfully'],200);
         }
         public function clinicBalance(Request $request){
@@ -260,8 +267,8 @@ public function newEmployees(Request $request)
     }
 
     $employees = User::whereIn('role', ['doctor', 'secretary'])
-                     ->where('created_at', '>=', now()->subDays(30))
-                     ->get();
+                    ->where('created_at', '>=', now()->subDays(30))
+                    ->get();
 
     return response()->json(['new_employees_count' => $employees->count()], 200);
 }
@@ -277,7 +284,8 @@ public function totalPatients(Request $request)
 
     return response()->json(['total_patients' => $count], 200);
 }
-public function deleteEmployees (UserRequest $request)
+/*
+public function deleteEmployees (Request $request,$id)
 {
     $user = $request->user();
 
@@ -285,23 +293,14 @@ public function deleteEmployees (UserRequest $request)
         return response()->json(['error' => 'not authorized'], 403);
     }
 
-    $id = $request->user_id;
+    //$id = $request->user_id;
     $employee = User::findOrFail($id);
 
-  
-    $finalCount = $employee->delete_counter + 1;
-
     
-    $employee->delete();
-
-    DeletionLog::create([
-        'user_id' => $id, 
-        'delete_count' => $finalCount,
-
-    ]);
+    
 
     return response()->json(['message' => 'Employee deleted successfully'], 200);
-}
+}*/
 
 public function getDeletedCounts(Request $request)
 {
@@ -311,19 +310,19 @@ public function getDeletedCounts(Request $request)
         return response()->json(['error' => 'not authorized'], 403);
     }
 
-    
+    /*
     $doctorIds = User::where('role', 'doctor')->pluck('id');
     $secretaryIds = User::where('role', 'secretary')->pluck('id');
-
+    */
     
-    $deletedDoctors = DeletionLog::whereIn('user_id', $doctorIds)->sum('delete_count');
-    $deletedSecretaries = DeletionLog::whereIn('user_id', $secretaryIds)->sum('delete_count');
+    $deletedDoctors = DeletionLog::where('role', 'doctor')->count();
+    $deletedSecretaries = DeletionLog::where('role','secretary')->count();
 
     return response()->json([
         'deleted_doctors_count' => $deletedDoctors,
         'deleted_secretaries_count' => $deletedSecretaries,   
-        'total_deleted_employees' => $deletedDoctors + $deletedSecretaries,200
-    ]); 
+        'total_deleted_employees' => $deletedDoctors + $deletedSecretaries
+    ],200); 
 }
     
 }
