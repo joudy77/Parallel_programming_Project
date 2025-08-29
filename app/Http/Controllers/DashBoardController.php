@@ -147,7 +147,7 @@ public function create_employee(usersRequest $request){
         if ($user->role !== 'admin') {
             return response()->json(['error' => 'not authorized'], 403);
         }
-        $employees = User::whereIn('role', ['doctor', 'secratary'])
+        $employees = User::whereIn('role', ['doctor', 'secretary'])
         ->select('id','email','email_verified_at','role','updated_at')
         ->paginate(10);
     return response()->json([

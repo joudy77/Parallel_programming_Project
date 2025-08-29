@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-
-
+use App\Events\StockUpdated;
 use App\Models\Medicine;
 use App\Models\Patient;
 use App\Models\Prescription;
+use App\Models\Supply;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -68,7 +68,7 @@ class MedicineController extends Controller
         'total_records' => $medicines->total(),
         'next_page_url' => $medicines->nextPageUrl()
     ],200);
-    }
+    }*/
     public function updateQuantity(Request $request )
 {
     $kind=$request->kind;
@@ -81,10 +81,10 @@ class MedicineController extends Controller
     event(new StockUpdated($medicine));
     }
     elseif($kind=='glass'){
-    $glasse = Glasse::findOrFail($id);
-    $glasse->quantity = $request->quantity;
-    $glasse->save();
-    event(new StockUpdated($glasse));
+    $supply = Supply::findOrFail($id);
+    $supply->quantity = $request->quantity;
+    $supply->save();
+    event(new StockUpdated($supply));
     }
     else {
     return response()->json(['message' => 'unknown type'], 400);
@@ -93,5 +93,5 @@ class MedicineController extends Controller
 
 
     
-}*/
+}
 }

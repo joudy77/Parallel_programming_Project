@@ -124,7 +124,7 @@ if($user->role!='secretary')
 } 
 
         public function secretary_search( SearchRequest $request){
-            $user=$request->user;
+            $user=$request->user();
         if($user->role!='secretary')
         return response()->json(['message'=>'You dont have authority'],403);
         $search=$request->search;

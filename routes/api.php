@@ -96,6 +96,7 @@ Route::post('cashPaid', [SecretaryController::class, 'cashPaid'])->middleware('a
 Route::get('todaysAppointments', [SecretaryController::class, 'todaysAppointments'])->middleware('auth:sanctum');
 Route::post('addMedicalInfo', [SecretaryController::class, 'addMedicalInfo'])->middleware('auth:sanctum');
 Route::get('secretary_profile', [SecretaryController::class, 'secretary_profile'])->middleware('auth:sanctum');
+Route::post('secretary_search', [SecretaryController::class, 'secretary_search'])->middleware('auth:sanctum');
 
 Route::get('/dashboard/total-doctors', [DashBoardController::class, 'totalDoctors'])->middleware('auth:sanctum');
 Route::get('/dashboard/new-doctors', [DashBoardController::class, 'newDoctors'])->middleware('auth:sanctum');

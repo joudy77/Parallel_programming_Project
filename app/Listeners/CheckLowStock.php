@@ -25,7 +25,7 @@ class CheckLowStock
     {
         $item = $event->item;
 
-        if ($item->quantity <= 5) {
+        if ($item->quantity <=15) {
             dispatch(new SendLowStockNotificationJob($item));
         }
     }
