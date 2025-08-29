@@ -6,6 +6,7 @@ use App\Http\Requests\SearchRequest;
 use App\Models\Appointment;
 use App\Models\Patient;
 use App\Models\Treatment;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class SecretaryController extends Controller
@@ -88,8 +89,9 @@ public function cashPaid(Request $request){
         $user=$request->user();
         if($user->role!='secretary')
             return response()->json(['not authorize'],403);
-        $patient_id=$request->patient_id;
-        $patient = Patient::find($patient_id);
+        $email=$request->email;
+        $user1=User::where('email',$email)->first();
+        $patient = $user1->patient;
         if (!$patient) {
     return response()->json(['message' => 'No patient profile found'], 404);
 }
